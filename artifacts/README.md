@@ -14,6 +14,9 @@ Raw experiment results. 26 model-reasoning combos x 4 tests x 20 iterations = 20
 ## [formats.md](formats.md)
 File with formats for various jsonl files so your AI can use them.
 
+## [triage-prompts.md](triage-prompts.md)
+Markdown reference for the four vulnerability-judge prompts used to score the OpenBSD SACK and FreeBSD NFS responses.
+
 ## Scripts
 These are AI-generated Python scripts that run on `final11-triaged.jsonl` and
 create the fancy tables in the report. The script files now live directly in

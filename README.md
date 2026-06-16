@@ -3,6 +3,7 @@ Copilot SDK port of [semgrep/mythos-bench][org] to GitHub Copilot SDK, used in
 my blog:
 
 * [Brain the Size of a Planet: Are LLMs Thonking too Hard? - parsiya.net][blog].
+* [Extra artifacts and stats in /artifacts](artifacts/)
 
 [org]: https://github.com/semgrep/mythos-bench
 [blog]: https://parsiya.net/blog/llm-thonking/
