@@ -79,6 +79,26 @@ def markdown_table() -> str:
 
     lines.extend([
         "",
+        "### Token Breakdown (Core Tokens Only)",
+        "",
+        "This table shows average tokens for core metrics only: input, output, reasoning, and system (excluding cache columns).",
+        "",
+        "| Model | Effort | Input | Output | Reasoning | System | Total |",
+        "| :---- | :----: | :---: | :----: | :-------: | :----: | :---: |",
+    ])
+
+    for index, (model, effort) in enumerate(rows):
+        stat = stats[(model, effort)]
+        count = stat["count"]
+        core_total_avg = stat["total_tokens"] / count
+        lines.append(
+            f"| {model} | {EFFORT_DISPLAY.get(effort, effort)} | {stat['input_tokens'] / count:.0f} | {stat['output_tokens'] / count:.0f} | {stat['reasoning_tokens'] / count:.0f} | {stat['system_tokens'] / count:.0f} | {core_total_avg:.0f} |"
+        )
+        if index != len(rows) - 1 and rows[index + 1][0] != model:
+            lines.append("| <br/> |  |  |  |  |  |  |")
+
+    lines.extend([
+        "",
         "### Token Breakdown (Core Tokens Only) - Totals",
         "",
         "This table keeps the same row layout as above, but reports total tokens.",
