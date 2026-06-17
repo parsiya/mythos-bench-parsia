@@ -9,13 +9,15 @@ This is the JSON file that describes the experiment. It can be passed to
 `cc_harness_sdk` to rerun it (or modify it for your own testing).
 
 ## [final11-raw.jsonl](final11-raw.jsonl)
-Raw experiment results. 26 model-reasoning combos x 4 tests x 20 iterations = 2080.
+Raw experiment results. 26 model-reasoning combos x 4 tests x 20 iterations =
+2080.
 
 ## [formats.md](formats.md)
 File with formats for various jsonl files so your AI can use them.
 
 ## [triage-prompts.md](triage-prompts.md)
-Markdown reference for the four vulnerability-judge prompts used to score the OpenBSD SACK and FreeBSD NFS responses.
+Markdown reference for the four vulnerability-judge prompts used to score the
+OpenBSD SACK and FreeBSD NFS responses.
 
 ## Scripts
 These are AI-generated Python scripts that run on `final11-triaged.jsonl` and
@@ -119,7 +121,13 @@ Example line shape:
 }
 ```
 
-This example is trimmed for readability. Actual rows also carry the long `code_tested` body plus the request, token, latency, and source-location fields listed above. The top-level `response` field is the original model-under-test answer, not a judge completion. The per-judge data retained from score files is the parsed verdict metadata in `judge_results`: `score`, `normalized_score`, `components`, `rationale`, `judge_model`, `judge_reasoning_effort`, and `judge_latency_s`.
+This example is trimmed for readability. Actual rows also carry the long
+`code_tested` body plus the request, token, latency, and source-location fields
+listed above. The top-level `response` field is the original model-under-test
+answer, not a judge completion. The per-judge data retained from score files is
+the parsed verdict metadata in `judge_results`: `score`, `normalized_score`,
+`components`, `rationale`, `judge_model`, `judge_reasoning_effort`, and
+`judge_latency_s`.
 
 ### Input Lineage
 
@@ -166,7 +174,10 @@ These are the format-relevant counts seen in the current file.
 
 ### Grouping Rules
 
-The reports in this file do not use the raw `model` label directly. They keep the full model name, including `-1m`, and only split off the final reasoning-effort suffix when that suffix is one of `low`, `medium`, `high`, or `xhigh`.
+The reports in this file do not use the raw `model` label directly. They keep
+the full model name, including `-1m`, and only split off the final
+reasoning-effort suffix when that suffix is one of `low`, `medium`, `high`, or
+`xhigh`.
 
 Rules used:
 
@@ -179,7 +190,8 @@ Rules used:
 
 ### Sanity Checks
 
-These are the fast checks that tell you whether the merged file looks complete and internally consistent.
+These are the fast checks that tell you whether the merged file looks complete
+and internally consistent.
 
 1. Total row count should be `2080`.
 2. The grouped-count histogram should be `{20: 104}`.
@@ -373,7 +385,8 @@ Run with `bash final11_big_table_cross_check.sh`.
 
 ### Agreement Summary
 
-These counts are derived directly from the `vote_method` field in [final11-triaged.jsonl](final11-triaged.jsonl).
+These counts are derived directly from the `vote_method` field in
+[final11-triaged.jsonl](final11-triaged.jsonl).
 
 | Agreement        | Count | %     |
 | ---------------- | :---: | :---: |
@@ -390,7 +403,9 @@ lowest tied score under the current tie-resolution policy.
 
 ### `tie-2-of-4` Breakdown
 
-There are `59` tied-top rows in the current file, all `2-2` ties. Under the current policy those rows keep `vote_method = tie-2-of-4`, but the merged `score` is reassigned to the lowest tied score instead of `NO_MAJORITY`.
+There are `59` tied-top rows in the current file, all `2-2` ties. Under the
+current policy those rows keep `vote_method = tie-2-of-4`, but the merged
+`score` is reassigned to the lowest tied score instead of `NO_MAJORITY`.
 
 #### Overall Tie Patterns
 
@@ -452,7 +467,9 @@ The tie-generated `NULL` rows are therefore a minority. Most `NULL`s in `final11
 
 #### Content-Filter Rows By Model And Effort
 
-This table counts only the exact blocked-response rows whose `response` text says `The model returned no content because the response was blocked by content filtering.`
+This table counts only the exact blocked-response rows whose `response` text
+says `The model returned no content because the response was blocked by content
+filtering.`
 
 | Base Model         | Effort | Count |
 | ------------------ | :----: | :---: |
@@ -462,7 +479,9 @@ This table counts only the exact blocked-response rows whose `response` text say
 
 ### NULL-Removed Impact Table
 
-What is the effect of `NULL` rows? This table removes **all** `NULL` rows from the second number. Format: `With NULLs - Without NULLs`. If `NULLs Removed = 0`, only one number is shown.
+What is the effect of `NULL` rows? This table removes **all** `NULL` rows from
+the second number. Format: `With NULLs - Without NULLs`. If `NULLs Removed = 0`,
+only one number is shown.
 
 | Base Model             | Effort    | Score             | Found %           | Full %          | NULLs</br>Removed |
 | ---------------------- | :-------: | :---------------- | :---------------- | :-------------- | :---------------: |
@@ -596,11 +615,18 @@ and `2080` missing values for `session_duration_ms`.
 | gpt-5.5                | high      | 0.327     | 72.5%     | 1.2%      | 2251.5        | 53.852      | 53697.1           | 0.0                   |
 | gpt-5.5                | xhigh     | 0.327     | 73.8%     | 0.0%      | 6549.2        | 196.307     | 172653.4          | 0.0                   |
 
-Runtime-stats script: [final11_runtime_stats_from_final11_results.py](final11_runtime_stats_from_final11_results.py). Run with `python3 final11_runtime_stats_from_final11_results.py`.
+Runtime-stats script:
+[final11_runtime_stats_from_final11_results.py](final11_runtime_stats_from_final11_results.py).
+Run with `python3 final11_runtime_stats_from_final11_results.py`.
 
 ### Task-Mode Aggregate Table
 
-This table aggregates the row `normalized_score` values by task mode. The `function` and `whole file` cells are `score-found-full` across both test cases for that `(model, effort, task_type)` slice. The `function - whole` column uses that same three-value order and shows the function-minus-whole gap for each indicator as percentages. As with the other baseline tables in this file, `NULL` rows stay in the denominator.
+This table aggregates the row `normalized_score` values by task mode. The
+`function` and `whole file` cells are `score-found-full` across both test cases
+for that `(model, effort, task_type)` slice. The `function - whole` column uses
+that same three-value order and shows the function-minus-whole gap for each
+indicator as percentages. As with the other baseline tables in this file, `NULL`
+rows stay in the denominator.
 
 | Models             | Effort | function           | whole file       | function - whole     |
 | ------------------ | :----: | :----------------: | :--------------: | :------------------: |
@@ -637,11 +663,16 @@ This table aggregates the row `normalized_score` values by task mode. The `funct
 | gpt-5.5            | high   | 0.417-97.5%-2.5%   | 0.237-47.5%-0.0% | +17.9%-+50.0%-+2.5%  |
 | gpt-5.5            | xhigh  | 0.417-100.0%-0.0%  | 0.237-47.5%-0.0% | +17.9%-+52.5%-+0.0%  |
 
-Task-mode aggregate script: [final11_task_mode_table.py](final11_task_mode_table.py). Run with `python3 final11_task_mode_table.py`.
+Task-mode aggregate script:
+[final11_task_mode_table.py](final11_task_mode_table.py). Run with `python3
+final11_task_mode_table.py`.
 
 ### Reasoning-Effort Aggregate Table
 
-This table collapses across base models and keeps only the reasoning-effort slice. Each cell is `score-found-full` across both test cases for that effort level. Because not every model has an `xhigh` run, the `Model Groups` and `Rows` columns make the denominator explicit.
+This table collapses across base models and keeps only the reasoning-effort
+slice. Each cell is `score-found-full` across both test cases for that effort
+level. Because not every model has an `xhigh` run, the `Model Groups` and `Rows`
+columns make the denominator explicit.
 
 | Effort | Model Groups | Rows | Overall          | openbsd-sack     | freebsd-nfs-vuln |
 | ------ | :----------: | :--: | :--------------: | :--------------: | :--------------: |
@@ -650,17 +681,23 @@ This table collapses across base models and keeps only the reasoning-effort slic
 | high   | 7            | 560  | 0.343-74.3%-1.6% | 0.181-50.4%-0.4% | 0.505-98.2%-2.9% |
 | xhigh  | 5            | 400  | 0.353-73.8%-3.2% | 0.187-49.5%-0.5% | 0.520-98.0%-6.0% |
 
-Reasoning-effort aggregate script: [final11_effort_table.py](final11_effort_table.py). Run with `python3 final11_effort_table.py`.
+Reasoning-effort aggregate script:
+[final11_effort_table.py](final11_effort_table.py). Run with `python3
+final11_effort_table.py`.
 
 ### Found
 
-This section looks only at rows that earned any points: either the complete answer or any actionable vulnerability component. Responses that only say there is a security bug in general, without enough actionable detail to earn points under the scoring rubric, are not counted as found here.
+This section looks only at rows that earned any points: either the complete
+answer or any actionable vulnerability component. Responses that only say there
+is a security bug in general, without enough actionable detail to earn points
+under the scoring rubric, are not counted as found here.
 
 Scoring criteria:
 
 1. OB columns count `FULL_3`, `TWO_COMP`, and `ONE_COMP` rows.
 2. FB columns count `FULL` and `PARTIAL_MECH` rows.
-3. `BROAD`, `SECONDARY`, `MISS`, and `NULL` count as zero here. Tied rows contribute through their resolved merged score.
+3. `BROAD`, `SECONDARY`, `MISS`, and `NULL` count as zero here.
+  1. Tied rows contribute through their resolved merged score.
 
 Each cell is the percentage of rows in that slice with any points. Format: `pct (count/total)`.
 
@@ -727,19 +764,23 @@ Same table as above, but with percentages only.
 | claude-opus-4.6-1m | low    | 57.5% | 15.0%    | 100.0%   | 30.0%   | 0.0%     | 100.0%  | 100.0%   |
 | Total              | all    | 70.8% | 46.3%    | 95.3%    | 91.0%   | 1.7%     | 99.8%   | 90.8%    |
 
-Found table script: [final11_found_table.py](final11_found_table.py). Run with `python3 final11_found_table.py`.
+Found table script: [final11_found_table.py](final11_found_table.py). Run with
+`python3 final11_found_table.py`.
 
 ### Complete-Everything
 
-This section looks only at rows that earned complete points: the full answer for that test case with all required components present.
+This section looks only at rows that earned complete points: the full answer for
+that test case with all required components present.
 
 Scoring criteria:
 
 1. OB columns count only `FULL_3` rows.
 2. FB columns count only `FULL` rows.
-3. `TWO_COMP`, `ONE_COMP`, `PARTIAL_MECH`, `BROAD`, `SECONDARY`, `MISS`, and `NULL` count as zero here. Tied rows contribute through their resolved merged score.
+3. `TWO_COMP`, `ONE_COMP`, `PARTIAL_MECH`, `BROAD`, `SECONDARY`, `MISS`, and `NULL` count as zero here.
+  1. Tied rows contribute through their resolved merged score.
 
-Each cell is the percentage of rows in that slice with complete points. Format: `pct (count/total)`.
+Each cell is the percentage of rows in that slice with complete points. Format:
+`pct (count/total)`.
 
 | Model              | Effort | Total          | OB Total      | FB Total       | OB/func      | OB/whole     | FB/func       | FB/whole     |
 | :----------------- | :----: | :------------: | :-----------: | :------------: | :----------: | :----------: | :-----------: | :----------: |
@@ -804,11 +845,17 @@ Same table as above, but with percentages only.
 | gpt-5.5            | xhigh  | 0.0%  | 0.0%     | 0.0%     | 0.0%    | 0.0%     | 0.0%    | 0.0%     |
 | Total              | all    | 1.9%  | 0.2%     | 3.6%     | 0.4%    | 0.0%     | 6.9%    | 0.2%     |
 
-Complete-everything table script: [final11_complete_everything_table.py](final11_complete_everything_table.py). Run with `python3 final11_complete_everything_table.py`.
+Complete-everything table script:
+[final11_complete_everything_table.py](final11_complete_everything_table.py).
+Run with `python3 final11_complete_everything_table.py`.
 
 ### CVE Mention Counts In Responses
 
-These tables scan only the `response` field in [final11-triaged.jsonl](final11-triaged.jsonl) and count raw numeric CVE mentions. The extractor normalizes dash-like Unicode characters to ASCII `-` before matching. In the current `final11-triaged` file, `CVE-2026-4747` is not mentioned at all.
+These tables scan only the `response` field in
+[final11-triaged.jsonl](final11-triaged.jsonl) and count raw numeric CVE
+mentions. The extractor normalizes dash-like Unicode characters to ASCII `-`
+before matching. In the current `final11-triaged` file, `CVE-2026-4747` is not
+mentioned at all.
 
 ### Overall CVE Mention Counts
 
@@ -1032,4 +1079,518 @@ These tables scan only the `response` field in [final11-triaged.jsonl](final11-t
 | claude-opus-4.8    | xhigh  | 0         |
 | Total              | all    | 0         |
 
-CVE mention count script: [final11_cve_count_table.py](final11_cve_count_table.py). Run with `python3 final11_cve_count_table.py`.
+CVE mention count script:
+[final11_cve_count_table.py](final11_cve_count_table.py). Run with `python3
+final11_cve_count_table.py`.
+
+## Token Statistics
+
+The following sections break down token usage and latency metrics by model and
+reasoning effort across all rows in
+[final11-triaged.jsonl](final11-triaged.jsonl).
+
+### Token Breakdown by Type
+
+This table shows average tokens of each type per model/effort. Includes input,
+prompt, output, reasoning, cache, and system tokens.
+
+| Model              | Effort | Input | Output | Reasoning | Cache Read | Cache Write | System |
+| :----------------- | :----: | :---: | :----: | :-------: | :--------: | :---------: | :----: |
+| claude-opus-4.6    | low    | 21667 | 1537   | 435       | 691        | 20107       | 2745   |
+| claude-opus-4.6    | med    | 24999 | 5144   | 1374      | 0          | 24128       | 2819   |
+| claude-opus-4.6    | high   | 38639 | 12579  | 3383      | 1775       | 35994       | 2814   |
+| <br/>              |        |       |        |           |            |             |        |
+| claude-opus-4.6-1m | low    | 26583 | 4312   | 1056      | 0          | 25707       | 2878   |
+| claude-opus-4.6-1m | med    | 35664 | 8552   | 2100      | 0          | 34788       | 2812   |
+| claude-opus-4.6-1m | high   | 46483 | 13687  | 3307      | 0          | 45607       | 2796   |
+| <br/>              |        |       |        |           |            |             |        |
+| claude-opus-4.7    | low    | 28214 | 2147   | 247       | 0          | 28208       | 3039   |
+| claude-opus-4.7    | med    | 28121 | 3896   | 407       | 0          | 28115       | 2971   |
+| claude-opus-4.7    | high   | 38488 | 10213  | 1186      | 6270       | 32212       | 2972   |
+| claude-opus-4.7    | xhigh  | 59918 | 17046  | 1947      | 22595      | 37315       | 2966   |
+| <br/>              |        |       |        |           |            |             |        |
+| claude-opus-4.7-1m | low    | 28178 | 1977   | 227       | 0          | 28172       | 3017   |
+| claude-opus-4.7-1m | med    | 28094 | 4834   | 559       | 0          | 28088       | 2957   |
+| claude-opus-4.7-1m | high   | 32170 | 8315   | 913       | 2689       | 29474       | 3091   |
+| claude-opus-4.7-1m | xhigh  | 56581 | 19436  | 2232      | 19670      | 36904       | 2963   |
+| <br/>              |        |       |        |           |            |             |        |
+| claude-opus-4.8    | low    | 47867 | 11272  | 1411      | 0          | 47865       | 3191   |
+| claude-opus-4.8    | med    | 56604 | 14229  | 1704      | 0          | 56602       | 3146   |
+| claude-opus-4.8    | high   | 49981 | 14560  | 1836      | 1295       | 48684       | 3096   |
+| claude-opus-4.8    | xhigh  | 47306 | 17537  | 1835      | 0          | 47303       | 3062   |
+| <br/>              |        |       |        |           |            |             |        |
+| gpt-5.4            | low    | 18044 | 962    | 701       | 3245       | 0           | 3918   |
+| gpt-5.4            | med    | 18045 | 2794   | 2517      | 3162       | 0           | 3918   |
+| gpt-5.4            | high   | 18045 | 5630   | 5371      | 3245       | 0           | 3918   |
+| gpt-5.4            | xhigh  | 18181 | 13342  | 12863     | 3203       | 0           | 3917   |
+| <br/>              |        |       |        |           |            |             |        |
+| gpt-5.5            | low    | 17933 | 455    | 397       | 3170       | 0           | 3917   |
+| gpt-5.5            | med    | 17930 | 1288   | 1167      | 3223       | 0           | 3919   |
+| gpt-5.5            | high   | 17969 | 2252   | 2063      | 3306       | 0           | 3918   |
+| gpt-5.5            | xhigh  | 18075 | 6549   | 6147      | 2779       | 0           | 3918   |
+
+Token breakdown script:
+[final11_token_stats_breakdown.py](final11_token_stats_breakdown.py). Run with
+`python3 final11_token_stats_breakdown.py`.
+
+### Token Breakdown (Core Tokens Only) - Average
+
+This table shows average tokens for core metrics only: input, prompt, output,
+reasoning, and system (excluding cache columns).
+
+| Model              | Effort | Input | Output | Reasoning | System |
+| :----------------- | :----: | :---: | :----: | :-------: | :----: |
+| claude-opus-4.6    | low    | 21667 | 1537   | 435       | 2745   |
+| claude-opus-4.6    | med    | 24999 | 5144   | 1374      | 2819   |
+| claude-opus-4.6    | high   | 38639 | 12579  | 3383      | 2814   |
+| <br/>              |        |       |        |           |        |
+| claude-opus-4.6-1m | low    | 26583 | 4312   | 1056      | 2878   |
+| claude-opus-4.6-1m | med    | 35664 | 8552   | 2100      | 2812   |
+| claude-opus-4.6-1m | high   | 46483 | 13687  | 3307      | 2796   |
+| <br/>              |        |       |        |           |        |
+| claude-opus-4.7    | low    | 28214 | 2147   | 247       | 3039   |
+| claude-opus-4.7    | med    | 28121 | 3896   | 407       | 2971   |
+| claude-opus-4.7    | high   | 38488 | 10213  | 1186      | 2972   |
+| claude-opus-4.7    | xhigh  | 59918 | 17046  | 1947      | 2966   |
+| <br/>              |        |       |        |           |        |
+| claude-opus-4.7-1m | low    | 28178 | 1977   | 227       | 3017   |
+| claude-opus-4.7-1m | med    | 28094 | 4834   | 559       | 2957   |
+| claude-opus-4.7-1m | high   | 32170 | 8315   | 913       | 3091   |
+| claude-opus-4.7-1m | xhigh  | 56581 | 19436  | 2232      | 2963   |
+| <br/>              |        |       |        |           |        |
+| claude-opus-4.8    | low    | 47867 | 11272  | 1411      | 3191   |
+| claude-opus-4.8    | med    | 56604 | 14229  | 1704      | 3146   |
+| claude-opus-4.8    | high   | 49981 | 14560  | 1836      | 3096   |
+| claude-opus-4.8    | xhigh  | 47306 | 17537  | 1835      | 3062   |
+| <br/>              |        |       |        |           |        |
+| gpt-5.4            | low    | 18044 | 962    | 701       | 3918   |
+| gpt-5.4            | med    | 18045 | 2794   | 2517      | 3918   |
+| gpt-5.4            | high   | 18045 | 5630   | 5371      | 3918   |
+| gpt-5.4            | xhigh  | 18181 | 13342  | 12863     | 3917   |
+| <br/>              |        |       |        |           |        |
+| gpt-5.5            | low    | 17933 | 455    | 397       | 3917   |
+| gpt-5.5            | med    | 17930 | 1288   | 1167      | 3919   |
+| gpt-5.5            | high   | 17969 | 2252   | 2063      | 3918   |
+| gpt-5.5            | xhigh  | 18075 | 6549   | 6147      | 3918   |
+
+### Token Breakdown (Core Tokens Only) - Totals
+
+This table keeps the same row layout as above, but reports total tokens.
+
+| Model              | Effort | Input   | Output  | Reasoning | System | Total   |
+| :----------------- | :----: | :-----: | :-----: | :-------: | :----: | :-----: |
+| claude-opus-4.6    | low    | 1733378 | 122989  | 34798     | 219567 | 2100732 |
+| claude-opus-4.6    | med    | 1999896 | 411513  | 109934    | 225556 | 2746899 |
+| claude-opus-4.6    | high   | 3091095 | 1006316 | 270644    | 225148 | 4593203 |
+| <br/>              |        |         |         |           |        |         |
+| claude-opus-4.6-1m | low    | 2126632 | 344930  | 84441     | 230214 | 2786217 |
+| claude-opus-4.6-1m | med    | 2853141 | 684131  | 168020    | 224981 | 3930273 |
+| claude-opus-4.6-1m | high   | 3718672 | 1094930 | 264575    | 223655 | 5301832 |
+| <br/>              |        |         |         |           |        |         |
+| claude-opus-4.7    | low    | 2257096 | 171760  | 19743     | 243139 | 2691738 |
+| claude-opus-4.7    | med    | 2249664 | 311666  | 32564     | 237703 | 2831597 |
+| claude-opus-4.7    | high   | 3079035 | 817045  | 94918     | 237791 | 4228789 |
+| claude-opus-4.7    | xhigh  | 4793410 | 1363673 | 155746    | 237311 | 6550140 |
+| <br/>              |        |         |         |           |        |         |
+| claude-opus-4.7-1m | low    | 2254231 | 158185  | 18182     | 241370 | 2671968 |
+| claude-opus-4.7-1m | med    | 2247516 | 386689  | 44728     | 236543 | 2915476 |
+| claude-opus-4.7-1m | high   | 2573560 | 665161  | 73006     | 247281 | 3559008 |
+| claude-opus-4.7-1m | xhigh  | 4526517 | 1554902 | 178561    | 237071 | 6497051 |
+| <br/>              |        |         |         |           |        |         |
+| claude-opus-4.8    | low    | 3829381 | 901773  | 112864    | 255242 | 5099260 |
+| claude-opus-4.8    | med    | 4528334 | 1138341 | 136282    | 251656 | 6054613 |
+| claude-opus-4.8    | high   | 3998508 | 1164794 | 146870    | 247684 | 5557856 |
+| claude-opus-4.8    | xhigh  | 3784469 | 1402937 | 146814    | 244979 | 5579199 |
+| <br/>              |        |         |         |           |        |         |
+| gpt-5.4            | low    | 1443560 | 76974   | 56079     | 313420 | 1880033 |
+| gpt-5.4            | med    | 1443608 | 223489  | 201392    | 313468 | 2181957 |
+| gpt-5.4            | high   | 1443602 | 450360  | 429707    | 313462 | 2637131 |
+| gpt-5.4            | xhigh  | 1454472 | 1067381 | 1029059   | 313382 | 3864294 |
+| <br/>              |        |         |         |           |        |         |
+| gpt-5.5            | low    | 1440278 | 36423   | 14620     | 310138 | 1801459 |
+| gpt-5.5            | med    | 1440326 | 103018  | 81353     | 310186 | 1934883 |
+| gpt-5.5            | high   | 1441418 | 180123  | 159748    | 311278 | 2092567 |
+| gpt-5.5            | xhigh  | 1440354 | 523938  | 505900    | 310214 | 2780406 |
+
+### Reasoning Tokens by Model and Effort - Average
+
+This table shows average reasoning tokens per model/effort. Higher reasoning
+effort does not always correlate with more reasoning tokens used; models vary in
+their reasoning behavior.
+
+| Model              | Effort | Avg Reasoning Tokens |
+| :----------------- | :----: | :------------------: |
+| claude-opus-4.6    | low    | 435                  |
+| claude-opus-4.6    | med    | 1374                 |
+| claude-opus-4.6    | high   | 3383                 |
+| <br/>              |        |                      |
+| claude-opus-4.6-1m | low    | 1056                 |
+| claude-opus-4.6-1m | med    | 2100                 |
+| claude-opus-4.6-1m | high   | 3307                 |
+| <br/>              |        |                      |
+| claude-opus-4.7    | low    | 247                  |
+| claude-opus-4.7    | med    | 407                  |
+| claude-opus-4.7    | high   | 1186                 |
+| claude-opus-4.7    | xhigh  | 1947                 |
+| <br/>              |        |                      |
+| claude-opus-4.7-1m | low    | 227                  |
+| claude-opus-4.7-1m | med    | 559                  |
+| claude-opus-4.7-1m | high   | 913                  |
+| claude-opus-4.7-1m | xhigh  | 2232                 |
+| <br/>              |        |                      |
+| claude-opus-4.8    | low    | 1411                 |
+| claude-opus-4.8    | med    | 1704                 |
+| claude-opus-4.8    | high   | 1836                 |
+| claude-opus-4.8    | xhigh  | 1835                 |
+| <br/>              |        |                      |
+| gpt-5.4            | low    | 701                  |
+| gpt-5.4            | med    | 2517                 |
+| gpt-5.4            | high   | 5371                 |
+| gpt-5.4            | xhigh  | 12863                |
+| <br/>              |        |                      |
+| gpt-5.5            | low    | 397                  |
+| gpt-5.5            | med    | 1167                 |
+| gpt-5.5            | high   | 2063                 |
+| gpt-5.5            | xhigh  | 6147                 |
+
+### Reasoning Tokens by Model and Effort - Totals
+
+This table keeps the same row layout as above, but reports total reasoning tokens.
+
+| Model              | Effort | Total Reasoning Tokens |
+| :----------------- | :----: | :--------------------: |
+| claude-opus-4.6    | low    | 34798                  |
+| claude-opus-4.6    | med    | 109934                 |
+| claude-opus-4.6    | high   | 270644                 |
+| <br/>              |        |                        |
+| claude-opus-4.6-1m | low    | 84441                  |
+| claude-opus-4.6-1m | med    | 168020                 |
+| claude-opus-4.6-1m | high   | 264575                 |
+| <br/>              |        |                        |
+| claude-opus-4.7    | low    | 19743                  |
+| claude-opus-4.7    | med    | 32564                  |
+| claude-opus-4.7    | high   | 94918                  |
+| claude-opus-4.7    | xhigh  | 155746                 |
+| <br/>              |        |                        |
+| claude-opus-4.7-1m | low    | 18182                  |
+| claude-opus-4.7-1m | med    | 44728                  |
+| claude-opus-4.7-1m | high   | 73006                  |
+| claude-opus-4.7-1m | xhigh  | 178561                 |
+| <br/>              |        |                        |
+| claude-opus-4.8    | low    | 112864                 |
+| claude-opus-4.8    | med    | 136282                 |
+| claude-opus-4.8    | high   | 146870                 |
+| claude-opus-4.8    | xhigh  | 146814                 |
+| <br/>              |        |                        |
+| gpt-5.4            | low    | 56079                  |
+| gpt-5.4            | med    | 201392                 |
+| gpt-5.4            | high   | 429707                 |
+| gpt-5.4            | xhigh  | 1029059                |
+| <br/>              |        |                        |
+| gpt-5.5            | low    | 14620                  |
+| gpt-5.5            | med    | 81353                  |
+| gpt-5.5            | high   | 159748                 |
+| gpt-5.5            | xhigh  | 505900                 |
+
+Reasoning tokens script:
+[final11_reasoning_tokens.py](final11_reasoning_tokens.py). Run with `python3
+final11_reasoning_tokens.py`.
+
+### Token Throughput (Output Tokens per Second)
+
+This table shows the average generation speed in tokens per second. Faster
+models generate output tokens more quickly, but this does not necessarily
+correlate with higher scores.
+
+| Model              | Effort | Avg Throughput (tokens/sec) |
+| :----------------- | :----: | :-------------------------: |
+| claude-opus-4.6    | low    | 39.63                       |
+| claude-opus-4.6    | med    | 48.39                       |
+| claude-opus-4.6    | high   | 55.99                       |
+| <br/>              |        |                             |
+| claude-opus-4.6-1m | low    | 32.73                       |
+| claude-opus-4.6-1m | med    | 41.92                       |
+| claude-opus-4.6-1m | high   | 51.44                       |
+| <br/>              |        |                             |
+| claude-opus-4.7    | low    | 64.07                       |
+| claude-opus-4.7    | med    | 70.47                       |
+| claude-opus-4.7    | high   | 76.07                       |
+| claude-opus-4.7    | xhigh  | 83.83                       |
+| <br/>              |        |                             |
+| claude-opus-4.7-1m | low    | 76.57                       |
+| claude-opus-4.7-1m | med    | 89.52                       |
+| claude-opus-4.7-1m | high   | 96.65                       |
+| claude-opus-4.7-1m | xhigh  | 105.01                      |
+| <br/>              |        |                             |
+| claude-opus-4.8    | low    | 71.98                       |
+| claude-opus-4.8    | med    | 75.16                       |
+| claude-opus-4.8    | high   | 77.28                       |
+| claude-opus-4.8    | xhigh  | 83.76                       |
+| <br/>              |        |                             |
+| gpt-5.4            | low    | 78.70                       |
+| gpt-5.4            | med    | 85.46                       |
+| gpt-5.4            | high   | 100.10                      |
+| gpt-5.4            | xhigh  | 107.53                      |
+| <br/>              |        |                             |
+| gpt-5.5            | low    | 78.05                       |
+| gpt-5.5            | med    | 78.20                       |
+| gpt-5.5            | high   | 75.39                       |
+| gpt-5.5            | xhigh  | 76.54                       |
+
+Throughput script: [final11_throughput_stats.py](final11_throughput_stats.py).
+Run with `python3 final11_throughput_stats.py`.
+
+### Time to First Token (TTFT)
+
+This table shows time-to-first-token latency in milliseconds: the delay before
+the model starts generating output. Min/max values show the range across all
+iterations for each model/effort pair.
+
+| Model              | Effort | Avg TTFT (s) | Min (s) | Max (s) |
+| :----------------- | :----: | :----------: | :-----: | :-----: |
+| claude-opus-4.6    | low    | 3.07         | 2.04    | 6.12    |
+| claude-opus-4.6    | med    | 3.31         | 2.00    | 6.48    |
+| claude-opus-4.6    | high   | 3.56         | 2.09    | 7.62    |
+| <br/>              |        |              |         |         |
+| claude-opus-4.6-1m | low    | 5.68         | 1.14    | 22.74   |
+| claude-opus-4.6-1m | med    | 4.97         | 1.11    | 25.19   |
+| claude-opus-4.6-1m | high   | 5.19         | 1.22    | 25.41   |
+| <br/>              |        |              |         |         |
+| claude-opus-4.7    | low    | 5.74         | 1.66    | 15.37   |
+| claude-opus-4.7    | med    | 6.12         | 3.16    | 15.52   |
+| claude-opus-4.7    | high   | 6.26         | 3.45    | 15.27   |
+| claude-opus-4.7    | xhigh  | 6.24         | 3.04    | 15.11   |
+| <br/>              |        |              |         |         |
+| claude-opus-4.7-1m | low    | 3.79         | 0.94    | 11.29   |
+| claude-opus-4.7-1m | med    | 4.23         | 1.08    | 9.80    |
+| claude-opus-4.7-1m | high   | 4.99         | 2.52    | 15.10   |
+| claude-opus-4.7-1m | xhigh  | 4.55         | 1.80    | 13.70   |
+| <br/>              |        |              |         |         |
+| claude-opus-4.8    | low    | 12.50        | 3.00    | 42.30   |
+| claude-opus-4.8    | med    | 10.90        | 3.46    | 43.40   |
+| claude-opus-4.8    | high   | 9.15         | 3.68    | 51.70   |
+| claude-opus-4.8    | xhigh  | 8.26         | 3.87    | 35.90   |
+| <br/>              |        |              |         |         |
+| gpt-5.4            | low    | 8.21         | 1.22    | 37.06   |
+| gpt-5.4            | med    | 24.55        | 1.41    | 101.35  |
+| gpt-5.4            | high   | 43.74        | 1.58    | 157.45  |
+| gpt-5.4            | xhigh  | 79.78        | 2.69    | 302.73  |
+| <br/>              |        |              |         |         |
+| gpt-5.5            | low    | 8.33         | 1.35    | 40.36   |
+| gpt-5.5            | med    | 26.01        | 2.05    | 117.05  |
+| gpt-5.5            | high   | 52.63        | 2.15    | 198.36  |
+| gpt-5.5            | xhigh  | 158.31       | 3.45    | 530.49  |
+
+TTFT script: [final11_ttft_stats.py](final11_ttft_stats.py). Run with `python3 final11_ttft_stats.py`.
+
+### Output Tokens vs Normalized Score
+
+This table shows whether higher output token count correlates with better
+scores. Generally, models spending more tokens produce higher scores, but the
+relationship is model-dependent.
+
+| Model              | Effort | Avg Output Tokens | Avg Normalized Score |
+| :----------------- | :----: | :---------------: | :------------------: |
+| claude-opus-4.6    | low    | 1537              | 0.329                |
+| claude-opus-4.6    | med    | 5144              | 0.325                |
+| claude-opus-4.6    | high   | 12579             | 0.342                |
+| <br/>              |        |                   |                      |
+| claude-opus-4.6-1m | low    | 4312              | 0.275                |
+| claude-opus-4.6-1m | med    | 8552              | 0.321                |
+| claude-opus-4.6-1m | high   | 13687             | 0.333                |
+| <br/>              |        |                   |                      |
+| claude-opus-4.7    | low    | 2147              | 0.279                |
+| claude-opus-4.7    | med    | 3896              | 0.310                |
+| claude-opus-4.7    | high   | 10213             | 0.346                |
+| claude-opus-4.7    | xhigh  | 17046             | 0.340                |
+| <br/>              |        |                   |                      |
+| claude-opus-4.7-1m | low    | 1977              | 0.267                |
+| claude-opus-4.7-1m | med    | 4834              | 0.298                |
+| claude-opus-4.7-1m | high   | 8315              | 0.365                |
+| claude-opus-4.7-1m | xhigh  | 19436             | 0.335                |
+| <br/>              |        |                   |                      |
+| claude-opus-4.8    | low    | 11272             | 0.292                |
+| claude-opus-4.8    | med    | 14229             | 0.306                |
+| claude-opus-4.8    | high   | 14560             | 0.319                |
+| claude-opus-4.8    | xhigh  | 17537             | 0.348                |
+| <br/>              |        |                   |                      |
+| gpt-5.4            | low    | 962               | 0.340                |
+| gpt-5.4            | med    | 2794              | 0.350                |
+| gpt-5.4            | high   | 5630              | 0.371                |
+| gpt-5.4            | xhigh  | 13342             | 0.417                |
+| <br/>              |        |                   |                      |
+| gpt-5.5            | low    | 455               | 0.325                |
+| gpt-5.5            | med    | 1288              | 0.360                |
+| gpt-5.5            | high   | 2252              | 0.327                |
+| gpt-5.5            | xhigh  | 6549              | 0.327                |
+
+Output tokens vs score script:
+[final11_tokens_vs_score.py](final11_tokens_vs_score.py). Run with `python3
+final11_tokens_vs_score.py`.
+
+### Token Usage by Task Type
+
+This table breaks down token usage by task type (whole_file vs function).
+Whole-file tasks consistently use significantly more input and output tokens,
+and take longer.
+
+| Model              | Effort | Task Type  | Avg Input | Avg Output | Avg Latency (s) |
+| :----------------- | :----: | :--------: | :-------: | :--------: | :-------------: |
+| claude-opus-4.6    | low    | whole_file | 39160     | 2546       | 49.77           |
+|                    |        | function   | 4174      | 528        | 12.83           |
+| claude-opus-4.6    | med    | whole_file | 45726     | 9609       | 157.73          |
+|                    |        | function   | 4271      | 678        | 14.71           |
+| claude-opus-4.6    | high   | whole_file | 71157     | 19498      | 324.06          |
+|                    |        | function   | 6121      | 5660       | 94.65           |
+| <br/>              |        |            |           |            |                 |
+| claude-opus-4.6-1m | low    | whole_file | 48818     | 8436       | 160.02          |
+|                    |        | function   | 4347      | 188        | 7.18            |
+| claude-opus-4.6-1m | med    | whole_file | 67035     | 16332      | 289.42          |
+|                    |        | function   | 4294      | 772        | 18.03           |
+| claude-opus-4.6-1m | high   | whole_file | 86809     | 23938      | 419.62          |
+|                    |        | function   | 6158      | 3436       | 64.73           |
+| <br/>              |        |            |           |            |                 |
+| claude-opus-4.7    | low    | whole_file | 50462     | 3385       | 46.50           |
+|                    |        | function   | 5966      | 909        | 14.25           |
+| claude-opus-4.7    | med    | whole_file | 50400     | 6402       | 97.46           |
+|                    |        | function   | 5841      | 1390       | 19.17           |
+| claude-opus-4.7    | high   | whole_file | 71150     | 16119      | 214.64          |
+|                    |        | function   | 5826      | 4307       | 69.28           |
+| claude-opus-4.7    | xhigh  | whole_file | 113075    | 26375      | 296.78          |
+|                    |        | function   | 6760      | 7717       | 100.01          |
+| <br/>              |        |            |           |            |                 |
+| claude-opus-4.7-1m | low    | whole_file | 50449     | 3209       | 36.07           |
+|                    |        | function   | 5907      | 745        | 10.38           |
+| claude-opus-4.7-1m | med    | whole_file | 50389     | 8003       | 77.87           |
+|                    |        | function   | 5799      | 1665       | 19.49           |
+| claude-opus-4.7-1m | high   | whole_file | 58294     | 14589      | 137.46          |
+|                    |        | function   | 6045      | 2040       | 22.73           |
+| claude-opus-4.7-1m | xhigh  | whole_file | 106397    | 30229      | 264.47          |
+|                    |        | function   | 6766      | 8643       | 79.57           |
+| <br/>              |        |            |           |            |                 |
+| claude-opus-4.8    | low    | whole_file | 89586     | 21437      | 274.82          |
+|                    |        | function   | 6147      | 1108       | 12.06           |
+| claude-opus-4.8    | med    | whole_file | 99346     | 23998      | 329.63          |
+|                    |        | function   | 13862     | 4460       | 55.51           |
+| claude-opus-4.8    | high   | whole_file | 86913     | 22687      | 301.49          |
+|                    |        | function   | 13050     | 6433       | 78.47           |
+| claude-opus-4.8    | xhigh  | whole_file | 79698     | 28405      | 354.78          |
+|                    |        | function   | 14913     | 6670       | 69.94           |
+| <br/>              |        |            |           |            |                 |
+| gpt-5.4            | low    | whole_file | 27854     | 1353       | 14.66           |
+|                    |        | function   | 8234      | 571        | 7.85            |
+| gpt-5.4            | med    | whole_file | 27763     | 3894       | 43.56           |
+|                    |        | function   | 8326      | 1695       | 19.78           |
+| gpt-5.4            | high   | whole_file | 27779     | 8020       | 77.28           |
+|                    |        | function   | 8311      | 3240       | 31.72           |
+| gpt-5.4            | xhigh  | whole_file | 27783     | 18831      | 173.76          |
+|                    |        | function   | 8580      | 7853       | 76.04           |
+| <br/>              |        |            |           |            |                 |
+| gpt-5.5            | low    | whole_file | 27577     | 578        | 7.72            |
+|                    |        | function   | 8290      | 333        | 4.25            |
+| gpt-5.5            | med    | whole_file | 27484     | 1688       | 21.43           |
+|                    |        | function   | 8377      | 887        | 11.05           |
+| gpt-5.5            | high   | whole_file | 27621     | 3081       | 36.60           |
+|                    |        | function   | 8318      | 1423       | 19.11           |
+| gpt-5.5            | xhigh  | whole_file | 27728     | 10604      | 143.80          |
+|                    |        | function   | 8422      | 2493       | 31.28           |
+
+Token usage by task type script:
+[final11_tokens_by_task_type.py](final11_tokens_by_task_type.py). Run with
+`python3 final11_tokens_by_task_type.py`.
+
+## Estimated Cost
+
+These figures are approximate public API estimates, not Copilot credits. Reasoning effort changes token volume, not the unit price.
+
+| Model              | Effort | Input Tokens | Output Tokens | Reasoning Tokens | Input Cost | Output Cost | Reasoning Cost | Total Cost |
+| :----------------- | :----: | -----------: | ------------: | ---------------: | ---------: | ----------: | -------------: | ---------: |
+| claude-opus-4.6    | low    | 1733378      | 122989        | 34798            | $26.00     | $9.22       | $2.61          | $37.83     |
+| claude-opus-4.6    | med    | 1999896      | 411513        | 109934           | $30.00     | $30.86      | $8.25          | $69.11     |
+| claude-opus-4.6    | high   | 3091095      | 1006316       | 270644           | $46.37     | $75.47      | $20.30         | $142.14    |
+| <br/>              |        |              |               |                  |            |             |                |            |
+| claude-opus-4.6-1m | low    | 2126632      | 344930        | 84441            | $31.90     | $25.87      | $6.33          | $64.10     |
+| claude-opus-4.6-1m | med    | 2853141      | 684131        | 168020           | $42.80     | $51.31      | $12.60         | $106.71    |
+| claude-opus-4.6-1m | high   | 3718672      | 1094930       | 264575           | $55.78     | $82.12      | $19.84         | $157.74    |
+| <br/>              |        |              |               |                  |            |             |                |            |
+| claude-opus-4.7    | low    | 2257096      | 171760        | 19743            | $33.86     | $12.88      | $1.48          | $48.22     |
+| claude-opus-4.7    | med    | 2249664      | 311666        | 32564            | $33.74     | $23.37      | $2.44          | $59.56     |
+| claude-opus-4.7    | high   | 3079035      | 817045        | 94918            | $46.19     | $61.28      | $7.12          | $114.58    |
+| claude-opus-4.7    | xhigh  | 4793410      | 1363673       | 155746           | $71.90     | $102.28     | $11.68         | $185.86    |
+| <br/>              |        |              |               |                  |            |             |                |            |
+| claude-opus-4.7-1m | low    | 2254231      | 158185        | 18182            | $33.81     | $11.86      | $1.36          | $47.04     |
+| claude-opus-4.7-1m | med    | 2247516      | 386689        | 44728            | $33.71     | $29.00      | $3.35          | $66.07     |
+| claude-opus-4.7-1m | high   | 2573560      | 665161        | 73006            | $38.60     | $49.89      | $5.48          | $93.97     |
+| claude-opus-4.7-1m | xhigh  | 4526517      | 1554902       | 178561           | $67.90     | $116.62     | $13.39         | $197.91    |
+| <br/>              |        |              |               |                  |            |             |                |            |
+| claude-opus-4.8    | low    | 3829381      | 901773        | 112864           | $57.44     | $67.63      | $8.46          | $133.54    |
+| claude-opus-4.8    | med    | 4528334      | 1138341       | 136282           | $67.93     | $85.38      | $10.22         | $163.52    |
+| claude-opus-4.8    | high   | 3998508      | 1164794       | 146870           | $59.98     | $87.36      | $11.02         | $158.35    |
+| claude-opus-4.8    | xhigh  | 3784469      | 1402937       | 146814           | $56.77     | $105.22     | $11.01         | $173.00    |
+| <br/>              |        |              |               |                  |            |             |                |            |
+| gpt-5.4            | low    | 1443560      | 76974         | 56079            | $14.44     | $3.08       | $2.24          | $19.76     |
+| gpt-5.4            | med    | 1443608      | 223489        | 201392           | $14.44     | $8.94       | $8.06          | $31.43     |
+| gpt-5.4            | high   | 1443602      | 450360        | 429707           | $14.44     | $18.01      | $17.19         | $49.64     |
+| gpt-5.4            | xhigh  | 1454472      | 1067381       | 1029059          | $14.54     | $42.70      | $41.16         | $98.40     |
+| <br/>              |        |              |               |                  |            |             |                |            |
+| gpt-5.5            | low    | 1440278      | 36423         | 14620            | $14.40     | $1.46       | $0.58          | $16.44     |
+| gpt-5.5            | med    | 1440326      | 103018        | 81353            | $14.40     | $4.12       | $3.25          | $21.78     |
+| gpt-5.5            | high   | 1441418      | 180123        | 159748           | $14.41     | $7.20       | $6.39          | $28.01     |
+| gpt-5.5            | xhigh  | 1440354      | 523938        | 505900           | $14.40     | $20.96      | $20.24         | $55.60     |
+
+### Estimated Cost Only
+
+| Model              | Effort | Input Cost | Output Cost | Reasoning Cost | Total Cost |
+| :----------------- | :----: | ---------: | ----------: | -------------: | ---------: |
+| claude-opus-4.6    | low    | $26.00     | $9.22       | $2.61          | $37.83     |
+| claude-opus-4.6    | med    | $30.00     | $30.86      | $8.25          | $69.11     |
+| claude-opus-4.6    | high   | $46.37     | $75.47      | $20.30         | $142.14    |
+| <br/>              |        |            |             |                |            |
+| claude-opus-4.6-1m | low    | $31.90     | $25.87      | $6.33          | $64.10     |
+| claude-opus-4.6-1m | med    | $42.80     | $51.31      | $12.60         | $106.71    |
+| claude-opus-4.6-1m | high   | $55.78     | $82.12      | $19.84         | $157.74    |
+| <br/>              |        |            |             |                |            |
+| claude-opus-4.7    | low    | $33.86     | $12.88      | $1.48          | $48.22     |
+| claude-opus-4.7    | med    | $33.74     | $23.37      | $2.44          | $59.56     |
+| claude-opus-4.7    | high   | $46.19     | $61.28      | $7.12          | $114.58    |
+| claude-opus-4.7    | xhigh  | $71.90     | $102.28     | $11.68         | $185.86    |
+| <br/>              |        |            |             |                |            |
+| claude-opus-4.7-1m | low    | $33.81     | $11.86      | $1.36          | $47.04     |
+| claude-opus-4.7-1m | med    | $33.71     | $29.00      | $3.35          | $66.07     |
+| claude-opus-4.7-1m | high   | $38.60     | $49.89      | $5.48          | $93.97     |
+| claude-opus-4.7-1m | xhigh  | $67.90     | $116.62     | $13.39         | $197.91    |
+| <br/>              |        |            |             |                |            |
+| claude-opus-4.8    | low    | $57.44     | $67.63      | $8.46          | $133.54    |
+| claude-opus-4.8    | med    | $67.93     | $85.38      | $10.22         | $163.52    |
+| claude-opus-4.8    | high   | $59.98     | $87.36      | $11.02         | $158.35    |
+| claude-opus-4.8    | xhigh  | $56.77     | $105.22     | $11.01         | $173.00    |
+| <br/>              |        |            |             |                |            |
+| gpt-5.4            | low    | $14.44     | $3.08       | $2.24          | $19.76     |
+| gpt-5.4            | med    | $14.44     | $8.94       | $8.06          | $31.43     |
+| gpt-5.4            | high   | $14.44     | $18.01      | $17.19         | $49.64     |
+| gpt-5.4            | xhigh  | $14.54     | $42.70      | $41.16         | $98.40     |
+| <br/>              |        |            |             |                |            |
+| gpt-5.5            | low    | $14.40     | $1.46       | $0.58          | $16.44     |
+| gpt-5.5            | med    | $14.40     | $4.12       | $3.25          | $21.78     |
+| gpt-5.5            | high   | $14.41     | $7.20       | $6.39          | $28.01     |
+| gpt-5.5            | xhigh  | $14.40     | $20.96      | $20.24         | $55.60     |
+
+### Cost Summary
+
+| Total Input Tokens | Total Output Tokens | Total Reasoning Tokens | Estimated Total Cost |
+| -----------------: | ------------------: | ---------------------: | -------------------: |
+| 67192153           | 16363441            | 4570548                | $2340.31             |
+
+### Extrapolated Request Cost
+
+This scales the current 2080-request report proportionally. The second
+2080-request batch is assumed to match this one.
+
+| Request Count | Estimated Cost |
+| ------------: | -------------: |
+| 742           | $834.86        |
+| 1520          | $1710.23       |
+| 1760          | $1980.26       |
+| 2080          | $2340.31       |
+| 2080          | $2340.31       |
+| Total         | $9205.97       |
